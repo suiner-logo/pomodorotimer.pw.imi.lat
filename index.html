@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🍅 Pomodoro Timer - Focus & Productivity</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    body {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      color: #f0f0f0;
+      min-height: 100vh;
+      padding: 20px;
+      line-height: 1.6;
+    }
+    
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    
+    header {
+      margin-bottom: 30px;
+      padding: 30px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .language-selector {
+      margin: 20px 0;
+    }
+    
+    .language-btn {
+      background: rgba(255, 255, 255, 0.2);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      color: white;
+      padding: 12px 25px;
+      margin: 0 10px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      transition: all 0.3s ease;
+    }
+    
+    .language-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    }
+    
+    .content-section {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 30px;
+      border-radius: 20px;
+      margin: 20px 0;
+      text-align: left;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+    }
+    
+    .content-section h2 {
+      color: #4ecdc4;
+      margin: 20px 0 15px 0;
+      font-size: 1.5rem;
+      text-align: center;
+    }
+    
+    .content-section ul {
+      margin: 15px 0;
+      padding-left: 20px;
+    }
+    
+    .content-section li {
+      margin: 10px 0;
+    }
+    
+    .content-section p {
+      margin: 15px 0;
+    }
+    
+    .hidden {
+      display: none;
+    }
+    
+    footer {
+      margin-top: 30px;
+      padding: 20px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.7);
+    }
+    
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 2rem;
+      }
+      
+      header {
+        padding: 20px;
+      }
+      
+      .content-section {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🍅 Pomodoro Timer - Focus & Productivity</h1>
+      <div class="language-selector">
+        <button class="language-btn" onclick="setLanguage('en')">English</button>
+        <button class="language-btn" onclick="setLanguage('hi')">हिंदी</button>
+      </div>
+    </header>
+
+    <!-- English Content -->
+    <div class="content-section" id="content-en">
+      <p>Boost your productivity with our sleek and intuitive Pomodoro Timer! This app helps you master the famous Pomodoro Technique to enhance focus, reduce distractions, and achieve your goals efficiently.</p>
+      
+      <h2>✨ Key Features:</h2>
+      <ul>
+        <li>25-minute Focus Sessions - Perfect Pomodoro timing</li>
+        <li>Short & Long Breaks - 5 and 15-minute breaks for optimal rest</li>
+        <li>Auto-switching Modes - Seamlessly transitions between work and break</li>
+        <li>Session Tracking - Monitor your completed Pomodoros and breaks</li>
+        <li>Dark Theme Interface - Easy on the eyes during long work sessions</li>
+        <li>Progress Visualization - Track your productivity with visual progress bars</li>
+        <li>Simple & Clean Design - Distraction-free interface for maximum focus</li>
+      </ul>
+      
+      <h2>🎯 Perfect for:</h2>
+      <ul>
+        <li>Students preparing for exams</li>
+        <li>Remote workers and freelancers</li>
+        <li>Anyone looking to improve time management</li>
+        <li>Professionals wanting to boost productivity</li>
+        <li>People struggling with procrastination</li>
+      </ul>
+      
+      <p>🔒 Privacy-focused - We respect your privacy and use minimal permissions.</p>
+      
+      <p>Start your journey to better focus and productivity today with our Pomodoro Timer!</p>
+    </div>
+
+    <!-- Hindi Content -->
+    <div class="content-section hidden" id="content-hi">
+      <p>हमारे स्टाइलिश और सहज पोमोडोरो टाइमर के साथ अपनी उत्पादकता बढ़ाएं! यह ऐप आपको प्रसिद्ध पोमोडोरो तकनीक में महारत हासिल करने में मदद करता है।</p>
+      
+      <h2>✨ मुख्य विशेषताएं:</h2>
+      <ul>
+        <li>25 मिनट के फ़ोकस सेशन - परफेक्ट पोमोडोरो टाइमिंग</li>
+        <li>छोटे और लंबे ब्रेक - आराम के लिए 5 और 15 मिनट के ब्रेक</li>
+        <li>ऑटो-स्विचिंग मोड - काम और आराम के बीच आसान बदलाव</li>
+        <li>सेशन ट्रैकिंग - अपने पूरे किए गए पोमोडोरो और ब्रेक को देखें</li>
+        <li>डार्क थीम इंटरफ़ेस - लंबे काम के दौरान आंखों के लिए आसान</li>
+        <li>प्रोग्रेस विज़ुअलाइज़ेशन - विजुअल प्रोग्रेस बार के साथ उत्पादकता ट्रैक करें</li>
+      </ul>
+      
+      <h2>🎯 यह किसके लिए है?</h2>
+      <ul>
+        <li>परीक्षा की तैयारी कर रहे छात्र</li>
+        <li>रिमोट कार्यकर्ता और फ्रीलांसर</li>
+        <li>जो लोग समय प्रबंधन में सुधार चाहते हैं</li>
+        <li>उत्पादकता बढ़ाना चाहने वाले पेशेवर</li>
+        <li>जो लोग प्रोक्रास्टिनेशन से जूझ रहे हैं</li>
+      </ul>
+      
+      <p>🔒 गोपनीयता केंद्रित - हम आपकी गोपनीयता का सम्मान करते हैं और न्यूनतम अनुमतियों का उपयोग करते हैं।</p>
+      
+      <p>हमारे पोमोडोरो टाइमर के साथ आज ही बेहतर फोकस और उत्पादकता की यात्रा शुरू करें!</p>
+    </div>
+
+    <footer>
+      <p>🍅 Pomodoro Timer - Your Productivity Partner</p>
+    </footer>
+  </div>
+
+  <script>
+    function setLanguage(lang) {
+      document.getElementById('content-en').classList.toggle('hidden', lang === 'hi');
+      document.getElementById('content-hi').classList.toggle('hidden', lang === 'en');
+    }
+  </script>
+</body>
+</html>
